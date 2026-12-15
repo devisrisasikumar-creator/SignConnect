@@ -1,13 +1,123 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>signconnect-temp</title>
+    <title>SignConnect – Sign Avatar Studio</title>
+    <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <div id="viewport-wrap">
+        <canvas id="avatar-canvas"></canvas>
+        <div id="loading" class="loading">Loading teacher…</div>
+
+        <div class="hud-top">
+          <div class="brand-pill">
+            <span class="pulse-dot"></span>
+            <span>SignConnect Teacher</span>
+          </div>
+          <div id="active-sign-badge" class="sign-badge hidden">
+            Signing: <strong id="active-sign-text">—</strong>
+          </div>
+        </div>
+
+        <div class="camera-bar">
+          <button class="cam-btn active" data-cam="default">Upper Body</button>
+          <button class="cam-btn" data-cam="face">Face &amp; NMM</button>
+          <button class="cam-btn" data-cam="rightHand">Right Hand</button>
+          <button class="cam-btn" data-cam="leftHand">Left Hand</button>
+        </div>
+      </div>
+
+      <aside class="control-panel">
+        <header class="panel-header">
+          <h1>SignConnect Studio</h1>
+          <p>Your VRM teacher with 5-finger hands and facial expressions</p>
+        </header>
+
+        <section class="panel-section">
+          <h2>Playback</h2>
+          <div class="inline-actions">
+            <button id="replay-btn" class="secondary-btn">Replay last sign</button>
+            <label class="speed-label">
+              <span>Speed</span>
+              <select id="speed-select">
+                <option value="1" selected>Normal (1x)</option>
+                <option value="0.5">Slow (0.5x)</option>
+                <option value="0.25">Very slow (0.25x)</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Sample Sign Phrases</h2>
+          <div id="sign-buttons" class="btn-grid"></div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Facial Expressions (NMM)</h2>
+          <div id="expression-buttons" class="btn-grid"></div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Handshapes</h2>
+          <div class="hand-selectors">
+            <label>
+              <span>Right Hand</span>
+              <select id="right-handshape"></select>
+            </label>
+            <label>
+              <span>Left Hand</span>
+              <select id="left-handshape"></select>
+            </label>
+          </div>
+          <div class="inline-actions">
+            <button id="raise-hands-btn" class="secondary-btn">Raise Signing Hands</button>
+            <button id="reset-pose-btn" class="secondary-btn">Reset Neutral</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Manual Fine-Tune</h2>
+          <div class="sliders">
+            <label>
+              <span>Head Yaw (Left / Right)</span>
+              <input id="head-yaw" type="range" min="-0.8" max="0.8" step="0.02" value="0" />
+            </label>
+            <label>
+              <span>Head Pitch (Nod)</span>
+              <input id="head-pitch" type="range" min="-0.45" max="0.45" step="0.02" value="0" />
+            </label>
+            <label>
+              <span>Brow Raise / Furrow</span>
+              <input id="brow-raise" type="range" min="-0.9" max="0.95" step="0.02" value="0.05" />
+            </label>
+            <label>
+              <span>Mouth Smile / Frown</span>
+              <input id="mouth-smile" type="range" min="-0.9" max="0.95" step="0.02" value="0.2" />
+            </label>
+            <label>
+              <span>Mouth Open</span>
+              <input id="mouth-open" type="range" min="0" max="0.95" step="0.02" value="0" />
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>AI Pose JSON Input</h2>
+          <textarea id="ai-pose-json" rows="4" spellcheck="false">{
+  "expression": "question_yn",
+  "rightHandshape": "I_LOVE_YOU",
+  "rightArm": { "shoulderPitch": -0.82, "shoulderRoll": 0.35, "shoulderYaw": -0.75, "elbowFlex": 1.85, "forearmSupination": -1.15 }
+}</textarea>
+          <button id="apply-json-btn" class="primary-btn">Apply AI Pose JSON</button>
+          <div id="json-status" class="status-msg"></div>
+        </section>
+      </aside>
+    </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

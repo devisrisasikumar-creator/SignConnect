@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignConnect – Camera</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #eef5ff; color: #0f2a4a; text-align: center; }
+    h1 { margin: 16px 0 4px; }
+    #stage { position: relative; display: inline-block; margin-top: 8px; }
+    video, canvas { width: 640px; max-width: 95vw; border-radius: 12px; transform: scaleX(-1); }
+    canvas { position: absolute; left: 0; top: 0; }
+    #status { margin: 8px; font-size: 16px; color: #55708f; }
+    #live { font-size: 34px; font-weight: bold; min-height: 44px; color: #2563eb; }
+    #caption { width: min(640px, 92vw); min-height: 60px; margin: 8px auto; padding: 12px; font-size: 26px;
+               background: #fff; border: 2px solid #cfe0fb; border-radius: 12px; text-align: left; }
+    .row { margin: 10px; }
+    input, button { font-size: 16px; padding: 8px 14px; border-radius: 8px; border: 1px solid #cfe0fb; }
+    button { background: #2563eb; color: #fff; cursor: pointer; border: none; }
+    button.light { background: #fff; color: #0f2a4a; border: 1px solid #cfe0fb; }
+    #counts { font-size: 15px; color: #1e3a5f; }
+  </style>
+</head>
+<body>
+  <h1>SignConnect Camera</h1>
+  <div id="status">Starting…</div>
+  <div id="stage"><video id="video" autoplay playsinline muted></video><canvas id="overlay"></canvas></div>
+  <div id="live"></div>
+  <div id="caption"></div>
+  <div class="row">
+    <button id="speak">Speak caption</button>
+    <button id="clear" class="light">Clear caption</button>
+  </div>
+  <hr />
+  <h3>Teach a sign</h3>
+  <div class="row">
+    <input id="label" placeholder="Name, e.g. A" size="12" />
+    <button id="record">Record 30 samples</button>
+    <button id="wipe" class="light">Delete all samples</button>
+  </div>
+  <div id="counts">No samples yet.</div>
+  <script type="module" src="/src/camera.js"></script>
+</body>
+</html>
